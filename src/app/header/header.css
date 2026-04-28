@@ -1,1 +1,99 @@
 .active{background-color: aquamarine;}
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 15px 30px;
+  background: #0f0f10;
+  color: white;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  color: gold;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.nav-links a:hover {
+  color: rgb(0, 0, 0);
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 15px 25px;
+  background:#2b1f28;
+  color: white;
+}
+
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  color: gold;
+}
+
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+
+.burger {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+
+@media (max-width: 800px) {
+
+ 
+  .burger {
+    display: block;
+  }
+
+ 
+  .nav-links {
+    position: absolute;
+    top: 60px;
+    right: 0;
+
+    background:#2b1f28;
+    flex-direction: column;
+
+    width: 200px;
+    padding: 10px;
+
+    display: none;
+  }
+
+  
+  .nav-links.active {
+    display: flex;
+  }
+}

@@ -1,0 +1,267 @@
+ /* :host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+
+  background: radial-gradient(circle at top, #1a1a1a, #000000);
+  font-family: Arial, sans-serif;
+}
+
+
+.error-box {
+  text-align: center;
+  padding: 50px 40px;
+  border-radius: 20px;
+
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+
+  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  max-width: 420px;
+  width: 90%;
+}
+
+
+h1 {
+  font-size: 90px;
+  margin: 0;
+  color: #d4af37;
+  font-weight: 700;
+  letter-spacing: 4px;
+}
+
+h2 {
+  color: #d0d0d0;
+  margin-top: 10px;
+  font-size: 18px;
+}
+
+
+span {
+  display: block;
+  margin-top: 8px;
+  color: #888;
+  font-size: 14px;
+}
+
+button {
+  margin-top: 25px;
+  padding: 12px 28px;
+
+  background: linear-gradient(135deg, #d4af37, #b8860b);
+  border: none;
+  border-radius: 10px;
+
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+
+  transition: 0.3s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+} 
+ */
+/* background */
+/* ===== GLOBAL ===== */
+
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;}
+
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  overflow: hidden;
+  color: #fff;
+}
+
+/* ===== SPACE BACKGROUND ===== */
+.space {
+   position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 100vw;
+  height: 100vh;
+
+  overflow: hidden;
+  width: 100%;
+  height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: radial-gradient(circle at top,
+    #2a0a3d,
+    #0b0015,
+    #000000
+  );
+}
+
+/* soft purple alien glow */
+.space::before {
+  content: "";
+  position: absolute;
+  width: 130%;
+  height: 130%;
+
+  background: radial-gradient(circle,
+    rgba(168, 85, 247, 0.18),
+    transparent 60%
+  );
+
+  animation: glowMove 12s ease-in-out infinite alternate;
+}
+
+@keyframes glowMove {
+  from { transform: translate(-10%, -10%) scale(1); }
+  to { transform: translate(10%, 10%) scale(1.2); }
+}
+
+/* ===== STARS ===== */
+.stars {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+
+  box-shadow:
+    20px 40px #fff,
+    120px 80px #c084fc,
+    200px 300px #fff,
+    400px 500px #a855f7,
+    700px 200px #fff,
+    900px 600px #d8b4fe,
+    1100px 400px #fff,
+    300px 150px #fff,
+    600px 700px #c084fc;
+
+  opacity: 0.5;
+  animation: moveStars 80s linear infinite;
+}
+
+@keyframes moveStars {
+  from { transform: translateY(0); }
+  to { transform: translateY(-120px); }
+}
+
+/* ===== PLANETS ===== */
+.planet {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.9;
+}
+
+/* big purple planet */
+.planet1 {
+  width: 160px;
+  height: 160px;
+
+  top: 12%;
+  left: 10%;
+
+  background: radial-gradient(circle at 30% 30%,
+    #a855f7,
+    #1a0033
+  );
+
+  box-shadow: 0 0 50px rgba(168, 85, 247, 0.4);
+  animation: float1 8s ease-in-out infinite;
+}
+
+/* pink alien planet */
+.planet2 {
+  width: 90px;
+  height: 90px;
+
+  bottom: 15%;
+  right: 15%;
+
+  background: radial-gradient(circle at 30% 30%,
+    #ff4fd8,
+    #1b0020
+  );
+
+  box-shadow: 0 0 40px rgba(255, 79, 216, 0.3);
+  animation: float2 10s ease-in-out infinite;
+}
+
+@keyframes float1 {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(25px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes float2 {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0); }
+}
+
+/* ===== ERROR BOX ===== */
+.wrapper {
+  position: relative;
+  text-align: center;
+  z-index: 2;
+
+  max-width: 420px;
+  padding: 40px;
+}
+
+/* 404 */
+h1 {
+  font-size: 110px;
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -2px;
+  color: #ba4794;
+}
+
+/* title */
+h2 {
+  margin-top: -10px;
+  font-size: 22px;
+  color: #820c5b;
+}
+
+/* description */
+p {
+  margin-top: 10px;
+  font-size: 15px;
+  color:#ae3389;
+  line-height: 1.5;
+}
+
+/* button */
+button {
+  margin-top: 25px;
+  padding: 12px 22px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: #ca31b3;
+  color: #0b0015;
+
+  font-weight: 600;
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  background: #eaeaea;
+}
